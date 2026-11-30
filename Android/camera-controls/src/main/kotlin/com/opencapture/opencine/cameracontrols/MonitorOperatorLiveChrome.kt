@@ -28,7 +28,10 @@ public class MonitorOperatorZoomPresentation(
 
 /** The platform adapter owns SDK movement; closing a panel never sends a motion command. */
 public class MonitorOperatorStickActions(public val move: (Float, Float) -> Unit,
-    public val release: () -> Unit, public val recenter: () -> Unit, public val flip: () -> Unit)
+    public val release: () -> Unit, public val recenter: () -> Unit, public val flip: () -> Unit,
+    /** Optional app-provided on-screen control in the stick slot. */
+    public val touchContent: (@Composable (enabled: Boolean) -> Unit)? = null,
+)
 
 /** An optional observed metering choice. Its native setter remains in the integration adapter. */
 public class MonitorOperatorMeteringTile(

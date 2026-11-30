@@ -60,7 +60,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-import androidx.compose.material3.Text
+import com.opencapture.monitorui.MonitorText as Text
 
 /** Complete wrist geometry, tally, command feedback and input over truthful source facts. */
 @Composable

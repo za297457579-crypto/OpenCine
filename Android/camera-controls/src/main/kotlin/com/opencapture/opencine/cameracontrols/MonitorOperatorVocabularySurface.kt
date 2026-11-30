@@ -280,9 +280,14 @@ private fun <Host> MonitorOperatorNativeControls(source: MonitorOperatorLiveChro
         if (showGimbal && !cluster.stick.isEmpty) {
             Box(Modifier.operatorFrame(cluster.stick).alpha(if (capturePresented) 0f else 1f)
                 .monitorChromeEditStroke(editing, true)) {
-                LiveGimbalStick(enabled = !capturePresented && !locked && shell.cover == null && interactive,
-                    onMove = source.stick.move, onRelease = source.stick.release,
-                    onRecenter = source.stick.recenter, onFlip = source.stick.flip)
+                val enabled = !capturePresented && !locked && shell.cover == null && interactive
+                val touchContent = source.stick.touchContent
+                if (touchContent != null) {
+                    touchContent(enabled)
+                } else {
+                    LiveGimbalStick(enabled = enabled, onMove = source.stick.move, onRelease = source.stick.release,
+                        onRecenter = source.stick.recenter, onFlip = source.stick.flip)
+                }
             }
         }
         if (!capturePresented && showGimbal && interactive && !locked && shell.cover == null) {
